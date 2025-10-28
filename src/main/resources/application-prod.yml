@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: grails-crud-api
+  
+  datasource:
+    url: jdbc:h2:file:./data/proddb;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: false  # Disable in production
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update  # Use update instead of create-drop for production
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    com.example: INFO
+    org.springframework.web: WARN
+    org.hibernate: WARN
+  file:
+    name: logs/grails-crud-api.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
